@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicios — JavaScript: Lógica y Control de Flujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="header-inner">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 160 48"
+          fill="none"
+          class="wordmark-svg"
+          aria-label="Urquiza Terciario"
+        >
+          <path
+            d="M6.66672 0.727999V15.848C6.66672 17.36 7.03872 18.524 7.78272 19.34C8.52672 20.156 9.61872 20.564 11.0587 20.564C12.4987 20.564 13.6027 20.156 14.3707 19.34C15.1387 18.524 15.5227 17.36 15.5227 15.848V0.727999H21.6787V15.812C21.6787 18.068 21.1987 19.976 20.2387 21.536C19.2787 23.096 17.9827 24.272 16.3507 25.064C14.7427 25.856 12.9427 26.252 10.9507 26.252C8.95872 26.252 7.17072 25.868 5.58672 25.1C4.02672 24.308 2.79072 23.132 1.87872 21.572C0.966719 19.988 0.510719 18.068 0.510719 15.812V0.727999H6.66672ZM38.8895 26L33.6335 16.46H32.1575V26H26.0015V0.727999H36.3335C38.3255 0.727999 40.0175 1.076 41.4095 1.772C42.8255 2.468 43.8815 3.428 44.5775 4.652C45.2735 5.852 45.6215 7.196 45.6215 8.684C45.6215 10.364 45.1415 11.864 44.1815 13.184C43.2455 14.504 41.8535 15.44 40.0055 15.992L45.8375 26H38.8895ZM32.1575 12.104H35.9735C37.1015 12.104 37.9415 11.828 38.4935 11.276C39.0695 10.724 39.3575 9.944 39.3575 8.936C39.3575 7.976 39.0695 7.22 38.4935 6.668C37.9415 6.116 37.1015 5.84 35.9735 5.84H32.1575V12.104ZM67.4859 30.32L64.2459 25.964C63.2859 26.156 62.3499 26.252 61.4379 26.252C59.0619 26.252 56.8779 25.7 54.8859 24.596C52.9179 23.492 51.3459 21.956 50.1699 19.988C49.0179 17.996 48.4419 15.764 48.4419 13.292C48.4419 10.82 49.0179 8.6 50.1699 6.632C51.3459 4.664 52.9179 3.128 54.8859 2.024C56.8779 0.92 59.0619 0.368 61.4379 0.368C63.8139 0.368 65.9859 0.92 67.9539 2.024C69.9459 3.128 71.5059 4.664 72.6339 6.632C73.7859 8.6 74.3619 10.82 74.3619 13.292C74.3619 15.452 73.9179 17.432 73.0299 19.232C72.1659 21.008 70.9539 22.484 69.3939 23.66L74.9379 30.32H67.4859ZM54.7419 13.292C54.7419 15.524 55.3419 17.312 56.5419 18.656C57.7659 19.976 59.3979 20.636 61.4379 20.636C63.4539 20.636 65.0619 19.964 66.2619 18.62C67.4859 17.276 68.0979 15.5 68.0979 13.292C68.0979 11.06 67.4859 9.284 66.2619 7.964C65.0619 6.62 63.4539 5.948 61.4379 5.948C59.3979 5.948 57.7659 6.608 56.5419 7.928C55.3419 9.248 54.7419 11.036 54.7419 13.292ZM83.905 0.727999V15.848C83.905 17.36 84.277 18.524 85.021 19.34C85.765 20.156 86.857 20.564 88.297 20.564C89.737 20.564 90.841 20.156 91.609 19.34C92.377 18.524 92.761 17.36 92.761 15.848V0.727999H98.917V15.812C98.917 18.068 98.437 19.976 97.477 21.536C96.517 23.096 95.221 24.272 93.589 25.064C91.981 25.856 90.181 26.252 88.189 26.252C86.197 26.252 84.409 25.868 82.825 25.1C81.265 24.308 80.029 23.132 79.117 21.572C78.205 19.988 77.749 18.068 77.749 15.812V0.727999H83.905ZM109.396 0.727999V26H103.24V0.727999H109.396ZM120.409 20.96H131.281V26H113.425V21.32L124.225 5.768H113.425V0.727999H131.281V5.408L120.409 20.96ZM151.034 21.536H141.602L140.09 26H133.646L142.79 0.727999H149.918L159.062 26H152.546L151.034 21.536ZM149.45 16.784L146.318 7.532L143.222 16.784H149.45ZM7.75734 37.172V39.09H5.15334V47H2.75934V39.09H0.155336V37.172H7.75734ZM21.8528 39.09V41.078H25.0588V42.926H21.8528V45.082H25.4788V47H19.4588V37.172H25.4788V39.09H21.8528ZM42.545 47L40.501 43.29H39.927V47H37.533V37.172H41.551C42.3257 37.172 42.9837 37.3073 43.525 37.578C44.0757 37.8487 44.4864 38.222 44.757 38.698C45.0277 39.1647 45.163 39.6873 45.163 40.266C45.163 40.9193 44.9764 41.5027 44.603 42.016C44.239 42.5293 43.6977 42.8933 42.979 43.108L45.247 47H42.545ZM39.927 41.596H41.411C41.8497 41.596 42.1764 41.4887 42.391 41.274C42.615 41.0593 42.727 40.756 42.727 40.364C42.727 39.9907 42.615 39.6967 42.391 39.482C42.1764 39.2673 41.8497 39.16 41.411 39.16H39.927V41.596ZM56.7599 42.072C56.7599 41.1013 56.9699 40.238 57.3899 39.482C57.8099 38.7167 58.3932 38.124 59.1399 37.704C59.8959 37.2747 60.7499 37.06 61.7019 37.06C62.8685 37.06 63.8672 37.368 64.6979 37.984C65.5285 38.6 66.0839 39.44 66.3639 40.504H63.7319C63.5359 40.0933 63.2559 39.7807 62.8919 39.566C62.5372 39.3513 62.1312 39.244 61.6739 39.244C60.9365 39.244 60.3392 39.5007 59.8819 40.014C59.4245 40.5273 59.1959 41.2133 59.1959 42.072C59.1959 42.9307 59.4245 43.6167 59.8819 44.13C60.3392 44.6433 60.9365 44.9 61.6739 44.9C62.1312 44.9 62.5372 44.7927 62.8919 44.578C63.2559 44.3633 63.5359 44.0507 63.7319 43.64H66.3639C66.0839 44.704 65.5285 45.544 64.6979 46.16C63.8672 46.7667 62.8685 47.07 61.7019 47.07C60.7499 47.07 59.8959 46.86 59.1399 46.44C58.3932 46.0107 57.8099 45.418 57.3899 44.662C56.9699 43.906 56.7599 43.0427 56.7599 42.072ZM80.7239 37.172V47H78.3299V37.172H80.7239ZM99.0768 45.264H95.4088L94.8208 47H92.3148L95.8708 37.172H98.6428L102.199 47H99.6648L99.0768 45.264ZM98.4608 43.416L97.2428 39.818L96.0388 43.416H98.4608ZM118.793 47L116.749 43.29H116.175V47H113.781V37.172H117.799C118.574 37.172 119.232 37.3073 119.773 37.578C120.324 37.8487 120.734 38.222 121.005 38.698C121.276 39.1647 121.411 39.6873 121.411 40.266C121.411 40.9193 121.224 41.5027 120.851 42.016C120.487 42.5293 119.946 42.8933 119.227 43.108L121.495 47H118.793ZM116.175 41.596H117.659C118.098 41.596 118.424 41.4887 118.639 41.274C118.863 41.0593 118.975 40.756 118.975 40.364C118.975 39.9907 118.863 39.6967 118.639 39.482C118.424 39.2673 118.098 39.16 117.659 39.16H116.175V41.596ZM135.808 37.172V47H133.414V37.172H135.808ZM152.691 47.098C151.767 47.098 150.917 46.8833 150.143 46.454C149.377 46.0247 148.766 45.4273 148.309 44.662C147.861 43.8873 147.637 43.0193 147.637 42.058C147.637 41.0967 147.861 40.2333 148.309 39.468C148.766 38.7027 149.377 38.1053 150.143 37.676C150.917 37.2467 151.767 37.032 152.691 37.032C153.615 37.032 154.459 37.2467 155.225 37.676C155.999 38.1053 156.606 38.7027 157.045 39.468C157.493 40.2333 157.717 41.0967 157.717 42.058C157.717 43.0193 157.493 43.8873 157.045 44.662C156.597 45.4273 155.99 46.0247 155.225 46.454C154.459 46.8833 153.615 47.098 152.691 47.098ZM152.691 44.914C153.475 44.914 154.1 44.6527 154.567 44.13C155.043 43.6073 155.281 42.9167 155.281 42.058C155.281 41.19 155.043 40.4993 154.567 39.986C154.1 39.4633 153.475 39.202 152.691 39.202C151.897 39.202 151.263 39.4587 150.787 39.972C150.32 40.4853 150.087 41.1807 150.087 42.058C150.087 42.926 150.32 43.6213 150.787 44.144C151.263 44.6573 151.897 44.914 152.691 44.914Z"
+          />
+        </svg>
+        <div class="header-meta">
+          Programación — Lenguajes de Programación<br />
+          Mayo 2026 · Versión 1.0
+        </div>
+      </div>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-label">JavaScript 2 — Ejercicios prácticos</p>
+        <h1 class="hero-title">
+          JavaScript:<br /><strong>Lógica y Control de Flujo</strong>
+        </h1>
+        <p class="hero-desc">
+          Diez ejercicios sobre condicionales, loops y control de flujo. Escribí
+          tu código en <code>script.js</code> y abrí la consola del navegador
+          para ver los resultados.
+        </p>
+        <div class="hero-instruction">
+          Abrí <code>script.js</code> en tu editor, escribí tu solución debajo
+          de cada ejercicio y recargá la página. Usá <code>F12</code> →
+          <strong>Consola</strong> para ver los resultados.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EJERCICIOS ── -->
+    <main>
+      <!-- 01 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">01</span>
+          <span class="ejercicio-title">if / else básico</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Declarar una variable <code>temperatura</code> con un valor
+              numérico. Usando un <code>if/else</code>, imprimir por consola
+              <strong>"Hace calor"</strong> si es mayor a 30, o
+              <strong>"Está fresco"</strong> si no lo es.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">02</span>
+          <span class="ejercicio-title"
+            >else if — Sistema de calificaciones</span
+          >
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Declarar una variable <code>nota</code> con un valor entre 0 y
+              100. Usando <code>if / else if / else</code>, imprimir la
+              calificación correspondiente:
+            </p>
+          </div>
+          <div class="code-block">
+            <pre><span class="cmt">// 90 o más    → "Sobresaliente"</span>
+<span class="cmt">// 70 o más    → "Aprobado"</span>
+<span class="cmt">// 50 o más    → "Regular"</span>
+<span class="cmt">// menos de 50 → "Desaprobado"</span></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">03</span>
+          <span class="ejercicio-title">Truthy y Falsy — Sin ejecutar</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Sin ejecutar el código, predecir qué rama del <code>if</code> se
+              ejecuta en cada caso y justificar por qué. Después ejecutarlo para
+              confirmar.
+            </p>
+          </div>
+          <div class="code-block">
+            <pre><span class="kw">const</span> nombre = <span class="str">""</span>
+<span class="kw">if</span> (nombre) {
+  console.log(<span class="str">"Tiene nombre"</span>)
+} <span class="kw">else</span> {
+  console.log(<span class="str">"Sin nombre"</span>)
+}
+
+<span class="kw">const</span> edad = <span class="num">0</span>
+<span class="kw">if</span> (edad) {
+  console.log(<span class="str">"Tiene edad"</span>)
+} <span class="kw">else</span> {
+  console.log(<span class="str">"Sin edad"</span>)
+}
+
+<span class="kw">const</span> usuario = {}
+<span class="kw">if</span> (usuario) {
+  console.log(<span class="str">"Existe usuario"</span>)
+} <span class="kw">else</span> {
+  console.log(<span class="str">"No existe usuario"</span>)
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">04</span>
+          <span class="ejercicio-title">Condiciones compuestas</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Declarar variables <code>usuario</code> y <code>contrasena</code>.
+              Usando operadores lógicos dentro de un <code>if/else</code>,
+              imprimir <strong>"Acceso concedido"</strong> solo si el usuario es
+              <code>"admin"</code> Y la contraseña es <code>"1234"</code>. En
+              cualquier otro caso imprimir <strong>"Acceso denegado"</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">05</span>
+          <span class="ejercicio-title">while básico</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Usando un <code>while</code>, imprimir los números del 1 al 10 en
+              consola. Prestar atención a actualizar el contador en cada
+              iteración.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">06</span>
+          <span class="ejercicio-title"
+            >while con condición real — Saldo bancario</span
+          >
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Declarar una variable <code>saldo</code> con valor
+              <code>1000</code>. Usando un <code>while</code>, simular retiros
+              de <code>150</code> por iteración e imprimir el saldo restante en
+              cada paso. El loop debe detenerse cuando el saldo sea menor a
+              <code>150</code>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">07</span>
+          <span class="ejercicio-title">for básico — Tabla de multiplicar</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Usando un <code>for</code>, imprimir la tabla de multiplicar del 5
+              del 1 al 10.
+            </p>
+          </div>
+          <div class="code-block">
+            <pre><span class="cmt">// Formato esperado:</span>
+<span class="cmt">// "5 x 1 = 5"</span>
+<span class="cmt">// "5 x 2 = 10"</span>
+<span class="cmt">// ...</span>
+<span class="cmt">// "5 x 10 = 50"</span></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">08</span>
+          <span class="ejercicio-title"
+            >for con if adentro — Números pares</span
+          >
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Usando un <code>for</code> que vaya del 1 al 20, imprimir solo los
+              números pares. Usar el operador módulo <code>%</code> para
+              determinar si un número es par.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">09</span>
+          <span class="ejercicio-title">for...of — Total de precios</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Dado el siguiente array, usar <code>for...of</code> para calcular
+              e imprimir el total de todos los precios.
+            </p>
+          </div>
+          <div class="code-block">
+            <pre><span class="kw">const</span> precios = [<span class="num">1200</span>, <span class="num">850</span>, <span class="num">3400</span>, <span class="num">220</span>, <span class="num">780</span>]</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="ejercicio">
+        <div class="ejercicio-header">
+          <span class="ejercicio-num">10</span>
+          <span class="ejercicio-title">Integrador — Estado de la clase</span>
+        </div>
+        <div class="ejercicio-body">
+          <div class="ejercicio-desc">
+            <p>
+              Dado el siguiente array de estudiantes, usar
+              <code>for...of</code> para recorrerlo e imprimir un mensaje
+              distinto por alumno/a según su nota, usando los mismos rangos del
+              ejercicio 02.
+            </p>
+            <p>
+              Formato esperado: <code>"Ana: Aprobado"</code>,
+              <code>"Carlos: Desaprobado"</code>, etc.
+            </p>
+          </div>
+          <div class="code-block">
+            <pre><span class="kw">const</span> estudiantes = [
+  { nombre: <span class="str">"Ana"</span>,     nota: <span class="num">85</span> },
+  { nombre: <span class="str">"Carlos"</span>,  nota: <span class="num">45</span> },
+  { nombre: <span class="str">"Melanie"</span>, nota: <span class="num">62</span> },
+  { nombre: <span class="str">"Lucas"</span>,   nota: <span class="num">91</span> },
+]</pre>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Terciario Urquiza. Todos los derechos reservados.</span>
+        <span>Programación · Lenguajes de Programación</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
